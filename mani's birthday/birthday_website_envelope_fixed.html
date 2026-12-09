@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday ♡</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Great+Vibes&family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}body{background:#170e14;overflow-x:hidden}
+/* PAGE 1 — HAPPY BIRTHDAY */
+.page1{min-height:100vh;background:#eadfd9;color:#8f294b;position:relative;overflow:hidden;padding:35px 5%}
+.page1-top{display:flex;justify-content:space-between;font:11px 'DM Sans',sans-serif;letter-spacing:3px;text-transform:uppercase;color:#9c4964}
+.page1-title{text-align:center;position:relative;z-index:2;margin:45px 0 20px}.page1-title .happy{font-family:'Great Vibes',cursive;font-size:clamp(75px,13vw,155px);line-height:.7;color:#9d2850}.page1-title .birthday{font-family:'Bodoni Moda',serif;font-size:clamp(60px,10vw,125px);line-height:.95;letter-spacing:-5px;color:#9d2850}
+.main-photo{position:relative;width:min(500px,85%);height:430px;margin:35px auto 0;background:#cdb9b3;padding:12px;transform:rotate(-2deg);box-shadow:0 20px 45px #5d263322;z-index:2}.main-photo img{width:100%;height:100%;object-fit:cover}
+.cutout-layer{position:absolute;z-index:5;width:250px;pointer-events:none;filter:drop-shadow(0 12px 15px #0002)}.cutout-layer img{width:100%;height:auto;object-fit:contain}.layer-left{left:2%;bottom:5%;width:clamp(120px,22vw,280px);transform:rotate(-8deg)}.layer-right{right:1%;bottom:8%;width:clamp(130px,24vw,300px);transform:rotate(7deg)}.layer-top{top:22%;right:10%;width:clamp(100px,18vw,230px);transform:rotate(8deg)}
+.page1-caption{text-align:center;font-family:'Great Vibes',cursive;font-size:38px;color:#9d2850;margin:45px 0 25px}.page1-bottom{text-align:center;font:11px 'DM Sans',sans-serif;letter-spacing:3px;color:#9c4964}
+/* PAGE 2 — BIRTHDAY COLLAGE */
+.page2{min-height:100vh;background:#eadfd9;color:#6b203c;padding:60px 6% 80px;position:relative;overflow:hidden}.page2-top{display:flex;justify-content:space-between;max-width:1100px;margin:0 auto 45px;font-family:'DM Sans',sans-serif;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#9d3859}.page2-heading{text-align:center;margin-bottom:30px}.page2-heading .happy{font-family:'Great Vibes',cursive;font-size:clamp(75px,12vw,150px);line-height:.7;color:#9e294e}.page2-heading .birthday{font-family:'Bodoni Moda',serif;font-size:clamp(60px,9vw,115px);line-height:.95;color:#9e294e;letter-spacing:-5px}
+.birthday-collage{max-width:1050px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:250px 250px;gap:8px}.birthday-photo{overflow:hidden;background:#d1b9b5}.birthday-photo img{width:100%;height:100%;object-fit:cover;filter:sepia(15%) saturate(80%);transition:transform .8s,filter .8s}.birthday-photo:hover img{transform:scale(1.08);filter:sepia(0%) saturate(100%)}.birthday-photo:nth-child(odd){transform:rotate(-1deg)}.birthday-photo:nth-child(even){transform:rotate(1deg)}.page2-cutout{width:320px;max-width:45%;position:relative;margin:-90px auto 0;z-index:5}.page2-cutout img{width:100%;height:auto;filter:drop-shadow(0 15px 15px #0003)}.page2-caption{display:flex;justify-content:space-between;max-width:1000px;margin:35px auto 0;font-family:'DM Sans',sans-serif;font-size:12px;letter-spacing:3px;color:#9d3859}
+/* PAGE 3 — ORIGINAL MEMORY COLLAGE. KEPT AS-IS */
+.page3{min-height:100vh;background:#1b1718;padding:30px 20px 60px;overflow:hidden;position:relative;color:#f7e9ed}.page3::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at top left,#c58b7d55,transparent 40%),radial-gradient(circle at bottom right,#8e443b55,transparent 45%);pointer-events:none}.memory-title{position:relative;z-index:5;text-align:center;padding:35px 0 20px;font-family:'Great Vibes',cursive;font-size:clamp(65px,10vw,130px);color:#eee3df}.memory-collage{width:min(1100px,95%);height:650px;margin:auto;position:relative}.memory-photo{position:absolute;background:#e8e0dc;padding:9px;box-shadow:0 15px 40px #0008;overflow:hidden;transition:transform .7s ease,box-shadow .7s ease}.memory-photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(100%);transition:filter .7s,transform .7s}.memory-photo:hover{transform:rotate(0deg) scale(1.08)!important;z-index:20;box-shadow:0 25px 50px #000b}.memory-photo:hover img{filter:grayscale(0%);transform:scale(1.05)}
+.memory1{width:34%;height:250px;left:2%;top:3%;transform:rotate(-7deg);z-index:2}.memory2{width:35%;height:260px;left:34%;top:0%;transform:rotate(4deg);z-index:3}.memory3{width:30%;height:240px;right:1%;top:5%;transform:rotate(-4deg);z-index:1}.memory4{width:38%;height:270px;left:5%;top:35%;transform:rotate(5deg);z-index:4}.memory5{width:35%;height:260px;left:37%;top:34%;transform:rotate(-5deg);z-index:5}.memory6{width:31%;height:240px;right:0%;top:40%;transform:rotate(6deg);z-index:3}.memory7{width:33%;height:220px;left:14%;bottom:-2%;transform:rotate(-4deg);z-index:2}.memory8{width:36%;height:220px;right:17%;bottom:-3%;transform:rotate(3deg);z-index:4}
+.memory-message{position:relative;z-index:10;width:min(1000px,90%);margin:80px auto 0;padding:40px 20px;background:linear-gradient(to bottom,transparent,#171014cc,#171014)}.memory-message h2{font-family:'Great Vibes',cursive;font-size:clamp(65px,10vw,130px);line-height:.9;color:#f3e9eb}.memory-message p{font-family:'DM Sans',sans-serif;color:#d6c5c8;font-size:14px;line-height:1.8;max-width:700px;margin-top:25px}
+/* PAGE 4 — CAMERA MEMORY SLIDESHOW, BASED ON UPLOADED VIDEO */
+.camera-memory{min-height:100vh;background:#050505;display:flex;align-items:center;justify-content:center;padding:35px 15px;overflow:hidden;position:relative}.camera-memory-title{position:absolute;top:7%;left:0;width:100%;text-align:center;color:#e7d8c6;font-family:'Great Vibes',cursive;font-size:clamp(42px,7vw,80px);opacity:.9;letter-spacing:1px}.camera-stage{width:min(780px,82vw);aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;position:relative}.camera-body{width:100%;height:100%;background:linear-gradient(145deg,#b8b8b2,#666865 42%,#373b3b 70%,#858681);border:7px solid #8e918b;border-radius:22px;box-shadow:inset 0 3px 8px #ffffff77,inset 0 -8px 18px #0008,0 25px 60px #000;display:grid;grid-template-columns:1fr 18%;gap:2%;padding:3%;position:relative}.camera-body:before{content:"";position:absolute;left:7%;top:-13px;width:20%;height:12px;border-radius:8px 8px 0 0;background:#555957}.camera-lcd{position:relative;overflow:hidden;background:#171b19;border:12px solid #c5c6bd;border-radius:5px;box-shadow:inset 0 0 0 3px #60635e,inset 0 0 20px #000;display:flex;align-items:center;justify-content:center}.camera-lcd img{position:absolute;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity 1.1s ease,transform 1.8s ease}.camera-lcd img.active{opacity:1;transform:scale(1)}.lcd-overlay{position:absolute;inset:0;pointer-events:none;z-index:5;background:linear-gradient(90deg,#0001,transparent 20%,transparent 80%,#0002);box-shadow:inset 0 0 30px #0005}.lcd-icon{position:absolute;top:10px;left:12px;color:#f4f2df;font:12px monospace;text-shadow:0 1px 3px #000;z-index:6}.camera-controls{display:flex;flex-direction:column;justify-content:space-around;align-items:center;padding:3%;color:#232725}.camera-button{width:24%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#b7b9b3,#555a57 70%);border:3px solid #484c49;box-shadow:inset 0 2px 3px #fff8,0 3px 3px #0005}.camera-button.red{background:radial-gradient(circle at 35% 30%,#d8837e,#8a302f 70%)}.camera-dial{width:65%;aspect-ratio:1;border-radius:50%;border:7px solid #545956;background:radial-gradient(circle,#b6b8b2 0 30%,#656966 32% 58%,#c2c3bd 60%);display:flex;align-items:center;justify-content:center;font:bold 10px sans-serif;color:#2a2d2c;text-align:center;cursor:pointer;user-select:none;transition:transform .15s,filter .15s}.camera-dial:active{transform:scale(.92);filter:brightness(.85)}.camera-brand{font:bold italic clamp(8px,1.2vw,16px) Arial;color:#333;letter-spacing:1px}.camera-memory-caption{position:absolute;bottom:7%;width:100%;text-align:center;color:#b9a99b;font:11px 'DM Sans',sans-serif;letter-spacing:4px;text-transform:uppercase}.camera-flash{position:absolute;inset:0;background:#fff;z-index:10;opacity:0;pointer-events:none;animation:cameraFlash 7s infinite}.camera-memory-note{color:#888;font:11px 'DM Sans',sans-serif;text-align:center;position:absolute;bottom:3%;width:100%}
+@keyframes cameraFlash{0%,42%,44%,100%{opacity:0}43%{opacity:.65}}
+/* PAGE 5 — VIDEOS */
+.page4{min-height:100vh;background:#eadfd9;color:#6b203c;padding:70px 6%}.video-heading{text-align:center;margin-bottom:60px}.video-heading .happy{font-family:'Great Vibes',cursive;font-size:clamp(75px,12vw,150px);line-height:.7;color:#9e294e}.video-heading .birthday{font-family:'Bodoni Moda',serif;font-size:clamp(60px,9vw,115px);line-height:.95;color:#9e294e;font-weight:500;letter-spacing:-5px}.video-heading p{margin-top:35px;font-family:'DM Sans',sans-serif;letter-spacing:3px;text-transform:uppercase;font-size:12px;color:#9d3859}.video-grid{max-width:1120px;margin:auto;display:flex;justify-content:center}.video-card{width:min(100%,1040px);position:relative;background:#fffdf8;padding:clamp(12px,2.5vw,22px) clamp(12px,2.5vw,22px) 18px;box-shadow:0 22px 55px #6b203c30,0 3px 8px #6b203c15;transform:rotate(-1.2deg);transition:transform .5s; border:1px solid #e8ded5}.video-card:before{content:"";position:absolute;top:-16px;left:50%;transform:translateX(-50%) rotate(2deg);width:112px;height:32px;background:#d7b9a2aa;box-shadow:0 1px 3px #6b203c22;z-index:2}.video-card:hover{transform:rotate(0deg) translateY(-5px)}.video-card video{width:100%;display:block;background:#1a1116;min-height:400px;max-height:760px;object-fit:contain;border:1px solid #e4d8d0}.video-card p{text-align:center;font-family:'Great Vibes',cursive;font-size:clamp(30px,4vw,42px);color:#9e294e;padding:17px 0 2px;margin:0}.video-card .photo-note{font-family:'DM Sans',sans-serif;text-transform:uppercase;letter-spacing:2.5px;font-size:9px;color:#ad827e;padding-top:4px}.video-card:after{content:"♡";position:absolute;right:18px;top:18px;color:#b85a76;font-size:18px;opacity:.7}
+/* PAGE 6 — LETTER */
+.page5{min-height:100vh;background:radial-gradient(circle at 50% 30%,#59263d,transparent 45%),#120b10;color:#f1dce4;padding:80px 7%;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}.final-letter{width:min(850px,100%);border:1px solid #873b59;padding:clamp(35px,7vw,80px);background:#1b1118cc;text-align:center;position:relative;z-index:2;box-shadow:0 0 60px #e78ba911}.final-letter .top-label{color:#e78ba9;font-family:'DM Sans',sans-serif;text-transform:uppercase;letter-spacing:5px;font-size:11px;margin-bottom:35px}.final-letter h2{font-family:'Great Vibes',cursive;font-size:clamp(65px,10vw,110px);font-weight:400;color:#e78ba9;margin-bottom:35px}.final-letter p{font-family:'Playfair Display',serif;font-size:17px;line-height:2;color:#e5cbd5;margin-bottom:22px}.final-letter .signature{font-family:'Great Vibes',cursive;font-size:45px;color:#e78ba9;margin-top:40px}
+/* PAGE 5 ONLY — CREATIVE PHOTO-MEMORY ANIMATIONS */
+.page4 .video-card.visible{animation:page5PolaroidFloat 6.5s ease-in-out infinite;}
+.page4 .video-card:before{animation:page5TapeSway 5s ease-in-out infinite;transform-origin:center top;}
+.page4 .video-card:after{animation:page5HeartPulse 2.8s ease-in-out infinite;}
+.page4 .video-card video{transition:filter .8s ease;}
+.page4 .video-card:hover video{filter:brightness(1.04) saturate(1.08);}
+.page4 .video-card p:first-of-type{animation:page5CaptionGlow 4s ease-in-out infinite;}
+@keyframes page5PolaroidFloat{0%,100%{transform:rotate(-1.2deg) translateY(0)}50%{transform:rotate(-.4deg) translateY(-9px)}}
+@keyframes page5TapeSway{0%,100%{transform:translateX(-50%) rotate(2deg)}50%{transform:translateX(-50%) rotate(-2deg)}}
+@keyframes page5HeartPulse{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.22)}}
+@keyframes page5CaptionGlow{0%,100%{text-shadow:0 0 0 #e78ba900}50%{text-shadow:0 0 12px #e78ba955}}
+/* MUSIC */
+.music-button{position:fixed;top:20px;right:20px;z-index:1000;border:1px solid #e78ba9;background:#25131ddd;color:#f4b5cc;padding:12px 18px;border-radius:30px;cursor:pointer;backdrop-filter:blur(10px)}
+/* REVEAL ANIMATION */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 1.2s ease,transform 1.2s ease}.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:700px){.page1{padding:20px 10px}.main-photo{height:330px}.layer-left{left:-2%;bottom:4%}.layer-right{right:-3%;bottom:5%}.layer-top{top:24%;right:4%}.birthday-collage{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(3,180px);gap:6px}.page2-cutout{width:250px;max-width:70%;margin-top:-50px}.page2-caption{font-size:9px;letter-spacing:1px}.memory-collage{height:480px;width:100%}.memory1{width:42%;height:150px}.memory2{width:40%;height:150px;left:43%}.memory3{width:37%;height:150px;top:18%}.memory4{width:42%;height:170px;top:30%;left:3%}.memory5{width:42%;height:170px;top:34%;left:45%}.memory6{width:39%;height:150px;top:56%}.memory7{width:42%;height:150px;left:8%;bottom:0}.memory8{width:42%;height:150px;right:8%;bottom:0}.camera-body{border-width:4px;border-radius:12px;padding:3%;grid-template-columns:1fr 15%;gap:2%}.camera-lcd{border-width:5px}.camera-controls{padding:0}.camera-dial{border-width:4px;font-size:7px}.camera-memory-title{top:4%;font-size:45px}.camera-memory-caption{bottom:5%;letter-spacing:2px;font-size:8px}.camera-stage{width:86vw}.video-grid{grid-template-columns:1fr}.video-card video{min-height:250px;max-height:none}.final-letter p{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* PAGE 4 CAMERA — aesthetic retro compact camera interface only */
+.camera-memory{background:radial-gradient(ellipse at 50% 45%,#38252d 0%,#171117 48%,#080708 100%);}
+.camera-memory-title{color:#f1d7d8;text-shadow:0 5px 28px #d99ca755;letter-spacing:2px;}
+.camera-stage{width:min(700px,78vw);filter:drop-shadow(0 24px 30px #0008);}
+.camera-body{background:linear-gradient(145deg,#f1e6dc 0%,#d6c2b7 28%,#b9a39b 65%,#e4d4ca 100%);border:2px solid #f6e8dd;border-radius:28px;box-shadow:inset 0 2px 7px #fff9,inset 0 -9px 16px #80645b44,0 28px 60px #0008;}
+.camera-body:before{background:linear-gradient(#e7d7ce,#bca79d);height:16px;top:-17px;border:1px solid #8c776d;}
+.camera-lcd{border:10px solid #e7d6cb;border-radius:14px;background:#171113;box-shadow:inset 0 0 0 1px #a18c82,inset 0 0 24px #000,0 2px 6px #6c5147;}
+.camera-lcd img{filter:saturate(.9) contrast(1.02);}
+.lcd-overlay{background:linear-gradient(180deg,#0005,transparent 20%,transparent 80%,#0004);box-shadow:inset 0 0 22px #0006;}
+.lcd-icon{top:12px;left:13px;color:#f8e9db;font:10px 'DM Sans',sans-serif;letter-spacing:2px;background:#24151c99;padding:6px 8px;border-radius:3px;}
+.lcd-counter{position:absolute;z-index:6;right:12px;top:12px;color:#f8e9db;background:#24151c99;padding:6px 8px;border-radius:3px;font:10px 'DM Sans',sans-serif;letter-spacing:1px;pointer-events:none;}
+.camera-controls{background:linear-gradient(135deg,#d6c1b6aa,#b39a90aa);border-radius:15px;padding:4% 2%;}
+.camera-button{background:radial-gradient(circle at 32% 25%,#f5e9df,#b49a8e 70%);border:2px solid #9c8175;box-shadow:inset 0 2px 3px #fff9,0 3px 5px #6e514744;}
+.camera-button.red{background:radial-gradient(circle at 32% 25%,#e5b5b8,#a45561 70%);border-color:#8f4b55;}
+.camera-dial{width:72%;border:5px solid #9d8177;background:radial-gradient(circle,#f0dfd4 0 29%,#c5a99d 31% 56%,#e8d8ce 58%);color:#59463f;font:600 9px 'DM Sans',sans-serif;letter-spacing:1px;box-shadow:inset 0 2px 5px #fff9,0 4px 8px #6e514744;}
+.camera-dial:hover{filter:brightness(1.06);}
+.camera-brand{color:#795c51;font-size:clamp(9px,1.1vw,14px);letter-spacing:2px;}
+.camera-memory-caption{color:#dfbfc2;letter-spacing:3px;}
+@media(max-width:700px){.camera-stage{width:86vw}.camera-body{border-radius:15px}.camera-lcd{border-width:5px;border-radius:8px}.lcd-icon,.lcd-counter{font-size:7px;padding:4px 5px}.camera-dial{font-size:6px;}}
+
+
+.birthday-collage{position:relative}
+.birthday-center-title{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:10;text-align:center;font-family:'Bodoni Moda',serif;font-size:clamp(28px,5vw,64px);font-weight:600;letter-spacing:2px;color:#f8e8e3;text-shadow:0 3px 20px #4b102b;pointer-events:none;line-height:1.05}
+.birthday-center-title span{font-family:'Great Vibes',cursive;font-size:1.05em;letter-spacing:0}
+
+/* CINEMATIC FULL-PAGE VIDEO ENDING — PINK/RED BLUR */
+.ending-template{min-height:100vh;position:relative;overflow:hidden;background:#10070b;color:#fff;display:flex;align-items:center;justify-content:center;padding:6vw;font-family:'DM Sans',sans-serif;isolation:isolate}
+.ending-template:before,.ending-template:after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(100px);opacity:.65;pointer-events:none}
+.ending-template:before{width:55vw;height:55vw;max-width:750px;max-height:750px;left:-18%;top:-20%;background:radial-gradient(circle,#b82e59 0%,#7e1839 38%,transparent 72%)}
+.ending-template:after{width:60vw;height:60vw;max-width:800px;max-height:800px;right:-20%;bottom:-25%;background:radial-gradient(circle,#c0444e 0%,#75223a 38%,transparent 72%)}
+.ending-layout{width:100%;max-width:1400px;min-height:82vh;display:flex;align-items:center;justify-content:center;position:relative}
+.ending-video-container{position:relative;width:min(78vw,1100px);aspect-ratio:16/9;overflow:hidden;border-radius:5px;background:linear-gradient(135deg,#26121a,#12080d);border:1px solid #ffffff20;box-shadow:0 30px 100px #0008,0 0 60px #b83a5b22}
+.ending-video-container video{width:100%;height:100%;object-fit:cover;display:block}
+/* Ending video is decorative: never show native playback controls. */
+.ending-video-container video::-webkit-media-controls,
+.ending-video-container video::-webkit-media-controls-enclosure,
+.ending-video-container video::-webkit-media-controls-panel,
+.ending-video-container video::-webkit-media-controls-play-button,
+.ending-video-container video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none!important;}
+.ending-video-placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#f1cbd5;font-size:12px;letter-spacing:4px;text-align:center;background:linear-gradient(135deg,#28121c99,#10070b99);border:1px dashed #f4a5bf55}
+.ending-video-placeholder .placeholder-icon{display:block;font-size:34px;margin-bottom:15px;color:#f29ab8}
+.ending-month{position:absolute;top:24px;left:28px;z-index:2;font-size:11px;letter-spacing:3px;color:#fff;text-shadow:0 2px 12px #000;}
+.ending-month:before{content:'';display:inline-block;width:3px;height:13px;background:#ed779b;margin-right:10px;vertical-align:middle}
+.ending-credits{position:absolute;right:0;bottom:0;text-align:right;font-size:10px;line-height:1.8;letter-spacing:1px;color:#f4dce4;padding:0 2px 4px 0;text-shadow:0 2px 12px #0007}
+.ending-credits .credit-block{margin-bottom:18px}
+.ending-credits .credit-title{color:#e6a3b8;font-size:9px;letter-spacing:2px;margin-bottom:4px}
+.ending-credits .credit-name{color:#fff}
+.ending-credits .divider{width:22px;height:1px;background:#f0a1ba;margin:14px 0 14px auto}
+.ending-final{text-align:right;color:#f4b4c9;font-size:9px;letter-spacing:3px;margin-top:20px}
+@media(max-width:700px){.ending-template{padding:22px;min-height:100vh}.ending-layout{min-height:75vh;align-items:center}.ending-video-container{width:100%;aspect-ratio:4/5}.ending-month{top:16px;left:16px;font-size:9px}.ending-credits{right:12px;bottom:12px;max-width:48%;font-size:8px}.ending-credits .credit-block{margin-bottom:10px}.ending-credits .credit-title{font-size:7px}.ending-final{font-size:7px;margin-top:10px}.ending-video-placeholder{font-size:9px;letter-spacing:2px}}
+
+
+/* PAGE 1 — CINEMATIC VIDEO, CAMERA RECORDING HUD */
+.recording-template{min-height:100vh;position:relative;overflow:hidden;background:#10070b;color:#fff;display:flex;align-items:center;justify-content:center;padding:9vh 2vw 12vh;font-family:'DM Sans',sans-serif;isolation:isolate}
+.recording-glow{position:absolute;z-index:-1;border-radius:50%;filter:blur(105px);opacity:.62;pointer-events:none}
+.recording-glow-left{width:55vw;height:55vw;max-width:750px;max-height:750px;left:-18%;top:-20%;background:radial-gradient(circle,#b82e59 0%,#7e1839 38%,transparent 72%)}
+.recording-glow-right{width:60vw;height:60vw;max-width:800px;max-height:800px;right:-20%;bottom:-25%;background:radial-gradient(circle,#c0444e 0%,#75223a 38%,transparent 72%)}
+.recording-frame{width:min(96vw,1500px);position:relative;margin:0 auto}
+.recording-video-container{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#10070b;border:1px solid #ffffff20;box-shadow:0 30px 100px #0008,0 0 60px #b83a5b22}
+.recording-video-container video{width:100%;height:100%;object-fit:cover;display:block}
+.recording-video-placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#28121c99,#10070b99);border:1px dashed #f4a5bf55;color:#f1cbd5}
+.recording-placeholder-copy{text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;letter-spacing:3px;font-size:10px}.recording-placeholder-copy span{font-size:36px;color:#f29ab8;text-shadow:0 0 20px #f29ab866}.recording-placeholder-copy small{font-size:10px}
+.recording-top-hud,.recording-bottom-hud{position:absolute;left:0;right:0;display:flex;align-items:center;justify-content:space-between;z-index:4;padding:18px 22px;font:11px monospace;letter-spacing:1px;color:#fff;text-shadow:0 2px 8px #000;pointer-events:none}
+.recording-top-hud{top:0;background:linear-gradient(#0007,transparent)}.recording-bottom-hud{bottom:0;background:linear-gradient(transparent,#0008)}
+.rec-indicator{display:flex;align-items:center;gap:8px;color:#ff8fae;font-weight:bold}.rec-indicator i{width:9px;height:9px;border-radius:50%;background:#ff3c65;box-shadow:0 0 12px #ff3c65;animation:recBlink 1.2s infinite}
+@keyframes recBlink{0%,45%{opacity:1}50%,100%{opacity:.25}}
+.recording-mode,.recording-battery,.recording-timecode,.recording-focus,.recording-audio{opacity:.88}.recording-crosshair{position:absolute;z-index:3;left:50%;top:50%;width:24px;height:24px;transform:translate(-50%,-50%);opacity:.35;pointer-events:none}.recording-crosshair:before,.recording-crosshair:after{content:'';position:absolute;background:#fff}.recording-crosshair:before{left:11px;top:0;width:1px;height:24px}.recording-crosshair:after{top:11px;left:0;height:1px;width:24px}
+.recording-corner{position:absolute;z-index:3;width:28px;height:28px;border-color:#f4a5bf99;border-style:solid;pointer-events:none}.corner-tl{left:12px;top:12px;border-width:1px 0 0 1px}.corner-tr{right:12px;top:12px;border-width:1px 1px 0 0}.corner-bl{left:12px;bottom:12px;border-width:0 0 1px 1px}.corner-br{right:12px;bottom:12px;border-width:0 1px 1px 0}
+.recording-side-label{position:absolute;right:-30px;top:50%;transform:translate(100%,-50%) rotate(90deg);transform-origin:left center;color:#e6a3b8;font-size:9px;letter-spacing:4px;white-space:nowrap}
+.recording-caption{position:absolute;left:50%;bottom:2.5%;transform:translateX(-50%);z-index:5;margin:0;color:#f4b4c9;font-size:clamp(11px,1.2vw,16px);letter-spacing:3px;text-align:center;text-shadow:0 2px 12px #000,0 0 20px #b83a5b;white-space:nowrap}
+@media(max-width:700px){.recording-template{padding:8vh 1vw 13vh}.recording-frame{width:98vw}.recording-video-container{aspect-ratio:4/5}.recording-top-hud,.recording-bottom-hud{padding:10px;font-size:7px}.recording-placeholder-copy small{font-size:8px}.recording-side-label{display:none}.recording-caption{bottom:2.5%;font-size:8px;letter-spacing:1.5px;white-space:normal;width:90%}}
+
+
+/* PAGE 5 ONLY — CLASSIC TURKISH-INSPIRED PHOTO DETAILS */
+.page4{background:radial-gradient(ellipse at 50% 20%,#f0e4d5 0%,#e5d5c7 48%,#c9b5a4 100%);color:#35251f;}
+.page4 .video-heading .happy{font-family:'Cormorant Garamond',serif;font-style:italic;color:#713b32;letter-spacing:1px;}
+.page4 .video-heading .birthday{font-family:'Cinzel',serif;color:#402923;letter-spacing:2px;font-weight:400;}
+.page4 .video-heading p{font-family:'Cormorant Garamond',serif;font-size:16px;letter-spacing:2px;color:#735447;text-transform:none;}
+.page4 .video-card{background:#f3e9dc;border:8px solid #2c201c;outline:1px solid #a98768;outline-offset:-12px;box-shadow:0 24px 60px #21140f55,0 0 0 2px #8b6a4e;position:relative;}
+.page4 .video-card:before{background:#b89a79cc;box-shadow:0 1px 3px #21140f55;}
+.page4 .video-card:after{content:'☾  ✦';color:#8a5a43;right:26px;top:24px;font-family:'Cormorant Garamond',serif;font-size:23px;letter-spacing:5px;opacity:.9;}
+.page4 .video-card video{border:3px solid #3a2922;box-shadow:inset 0 0 0 1px #c9a98a;}
+.page4 .video-card p:first-of-type{font-family:'Cormorant Garamond',serif;font-size:clamp(32px,4.5vw,48px);font-style:italic;color:#60372d;}
+.page4 .video-card .photo-note{font-family:'Cinzel',serif;letter-spacing:2px;font-size:10px;color:#755344;}
+.page4 .video-card:hover{box-shadow:0 30px 70px #21140f66,0 0 0 2px #9a7655;}
+.page4 .video-card:before{border-radius:2px;}
+
+
+/* GLOBAL SIX-PAGE BLACK + PINK THEME — palette-only styling overrides */
+:root{--theme-black:#100a12;--theme-black-2:#1a101b;--theme-pink:#f08ab5;--theme-hot:#d94f91;--theme-soft:#f6c9dc;--theme-muted:#b98ca2;--theme-line:#603047;}
+body{background:var(--theme-black);color:var(--theme-soft)}
+/* Page 1: cinematic recording */
+.recording-template{background:radial-gradient(ellipse at 50% 18%,#351b2c 0%,#180d18 50%,#0b070d 100%);color:var(--theme-soft)}
+.recording-glow{background:radial-gradient(circle,#d94f9140,transparent 68%)}
+.recording-frame{border-color:#69344e;box-shadow:0 0 0 1px #d94f9133,0 24px 70px #0009,0 0 45px #d94f9120}
+.recording-video-container{border-color:#5b2a43;background:#09060a}
+.recording-top-hud,.recording-bottom-hud{color:#f4a9c9;text-shadow:0 0 8px #d94f9155}
+.recording-caption{color:var(--theme-pink);text-shadow:0 0 18px #d94f9133}
+/* Page 2: birthday collage */
+.page2{background:radial-gradient(circle at 50% 0%,#351b2c,#170d17 55%,#0d080e);color:#f4c5d9}
+.page2-top,.page2-caption{color:#c77a9c}
+.page2-heading .happy,.page2-heading .birthday{color:var(--theme-pink);text-shadow:0 0 24px #d94f9120}
+.birthday-photo{background:#281523;border:1px solid #61344c;box-shadow:0 8px 22px #0007}
+.birthday-photo img{filter:grayscale(15%) sepia(8%) saturate(85%)}
+.birthday-photo:hover img{filter:grayscale(0%) saturate(110%)}
+.birthday-center-title{color:#f6c9dc;text-shadow:0 0 24px #d94f9155}
+.page2-cutout img{filter:drop-shadow(0 15px 18px #0008)}
+/* Page 3: memories collage */
+.page3{background:radial-gradient(circle at top left,#32192a,#100a12 48%,#0a060b);color:#f5d4e2}
+.page3::before{background:radial-gradient(circle at top left,#d94f9130,transparent 40%),radial-gradient(circle at bottom right,#9b3c6b30,transparent 45%)}
+.memory-title,.memory-message h2{color:var(--theme-pink);text-shadow:0 0 25px #d94f9125}
+.memory-photo{background:#21121c;border:1px solid #5a2c44;box-shadow:0 15px 40px #0009}
+.memory-photo img{filter:grayscale(100%)}
+.memory-photo:hover img{filter:grayscale(0%) saturate(115%)}
+.memory-message{background:linear-gradient(to bottom,transparent,#180d17dd,#180d17)}
+.memory-message p{color:#e2b9ce}
+/* Page 4: camera-memory page */
+.camera-memory{background:radial-gradient(ellipse at 50% 45%,#31192a,#0b070d 70%)}
+.camera-memory-title{color:var(--theme-pink);text-shadow:0 0 20px #d94f9155}
+.camera-body{background:linear-gradient(145deg,#3c2938,#241624 42%,#130d16 70%,#563047);border-color:#8b4567;box-shadow:inset 0 3px 8px #ffffff22,inset 0 -8px 18px #0008,0 25px 60px #000,0 0 35px #d94f9122}
+.camera-body:before{background:#5b2b46}
+.camera-lcd{border-color:#9a5678;background:#0b080e;box-shadow:inset 0 0 0 3px #48263a,inset 0 0 20px #000}
+.camera-controls{color:#f1c2d6}
+.camera-button{background:radial-gradient(circle at 35% 30%,#bd8ca6,#60334c 70%);border-color:#4b253b;box-shadow:inset 0 2px 3px #fff3,0 3px 3px #0005}
+.camera-button.red{background:radial-gradient(circle at 35% 30%,#ff9bc6,#a62c68 70%)}
+.camera-dial{border-color:#7b4562;background:radial-gradient(circle,#d6a7bd 0 30%,#70415a 32% 58%,#d4a9bf 60%);color:#29121f}
+.camera-brand{color:#f2bad2}
+.camera-memory-caption,.camera-memory-note{color:#c77b9d}
+.camera-flash{animation:cameraFlash 7s infinite}
+/* Page 5: Polaroid/video page retains the photo layout, switches palette */
+.page4{background:radial-gradient(ellipse at 50% 10%,#351b2c,#150b16 65%,#0b070d);color:#f5c9dc}
+.page4 .video-heading .happy{color:var(--theme-pink);text-shadow:0 0 20px #d94f9128}
+.page4 .video-heading .birthday{color:#f6c9dc;text-shadow:0 0 18px #d94f9120}
+.page4 .video-heading p{color:#c77b9d}
+.page4 .video-card{background:#1b101a;border-color:#66334d;outline-color:#c56a91;box-shadow:0 24px 60px #0009,0 0 0 2px #9a456b; color:#f4c8dc}
+.page4 .video-card:before{background:#b96a91aa;box-shadow:0 1px 3px #0008}
+.page4 .video-card:after{color:#f08ab5}
+.page4 .video-card video{background:#08060a;border-color:#6c3752;box-shadow:inset 0 0 0 1px #a45d7d}
+.page4 .video-card p:first-of-type{color:#f0a3c5;text-shadow:0 0 14px #d94f9125}
+.page4 .video-card .photo-note{color:#c38aa5}
+.page4 .video-card:hover{box-shadow:0 30px 70px #000b,0 0 0 2px #d47aa2}
+/* PAGE 6 — INTERACTIVE IVORY ENVELOPE + AGED PAPER LETTER */
+.page5{min-height:100vh;background:radial-gradient(ellipse at 50% 45%,#38202b 0%,#160e15 58%,#0b070d 100%);color:#f4c9dc;padding:70px 5%;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.envelope-scene{width:min(900px,100%);min-height:690px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;perspective:1400px}
+.envelope-instruction{font:11px 'DM Sans',sans-serif;letter-spacing:4px;text-transform:uppercase;color:#e9b4c8;margin-bottom:34px;text-align:center;transition:opacity .5s}
+.envelope-trigger{position:relative;width:min(510px,88vw);height:310px;border:0;background:transparent;cursor:pointer;perspective:1200px;filter:drop-shadow(0 24px 30px #0008);z-index:2}
+.envelope-back{position:absolute;inset:0;background:linear-gradient(145deg,#fffdf8,#e8e0d5 70%,#d7cbbb);border:1px solid #d9cdbd;border-radius:7px}
+.envelope-letter-peek{position:absolute;left:6%;right:6%;bottom:12px;height:84%;background:linear-gradient(135deg,#ead9b9,#f7edda 48%,#d8c3a0);border:1px solid #c6ae87;box-shadow:0 3px 12px #0002;transition:transform 1.15s cubic-bezier(.2,.75,.2,1);z-index:1}
+.envelope-pocket{position:absolute;inset:0;background:linear-gradient(145deg,#fffefa,#e9e1d6);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);border-radius:6px;z-index:3}
+.envelope-pocket:after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,#ffffff66,#b9a89422);clip-path:polygon(0 100%,50% 42%,100% 100%)}
+.envelope-flap{position:absolute;left:0;top:0;width:100%;height:62%;background:linear-gradient(160deg,#fffefa,#e5dccf);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;transform:rotateX(0);transition:transform .9s cubic-bezier(.2,.75,.2,1);z-index:5;backface-visibility:visible}
+.wax-seal{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);width:82px;height:82px;border-radius:50%;z-index:7;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 32% 25%,#d98983 0%,#a93442 42%,#741b2a 78%,#4c101d 100%);border:4px solid #b84b55;box-shadow:inset 0 2px 5px #ffd4c455,inset 0 -5px 8px #3d071a99,0 5px 12px #4b111c77;color:#f8d9c9;font:600 19px 'Playfair Display',serif;letter-spacing:1px;text-shadow:0 1px 2px #55101a;transition:opacity .35s,transform .55s;}
+.envelope-trigger:focus-visible{outline:3px solid #e7a7bf;outline-offset:9px;border-radius:8px}
+.envelope-scene.open .envelope-flap{transform:rotateX(180deg);z-index:0}
+.envelope-scene.open .wax-seal{opacity:0;transform:translate(-50%,-50%) scale(.55) rotate(-20deg)}
+.envelope-scene.open .envelope-letter-peek{transform:translateY(-285px);transition-delay:.55s;z-index:4}
+.envelope-scene.open .envelope-instruction{opacity:0}
+.final-letter{position:absolute;z-index:6;width:min(690px,92vw);max-height:0;overflow:hidden;opacity:0;transform:translateY(115px) scale(.94);padding:0 clamp(23px,5vw,58px);text-align:center;border:1px solid #b89b70;background-color:#ead9b9;background-image:radial-gradient(ellipse at 15% 12%,#fff8e5 0%,transparent 34%),radial-gradient(ellipse at 85% 80%,#c6a77a55 0%,transparent 42%),repeating-linear-gradient(4deg,#8f70400a 0px,#8f70400a 1px,transparent 2px,transparent 5px);box-shadow:0 22px 65px #0009,inset 0 0 45px #a47c4933;color:#4b3528;transition:max-height 1s ease,opacity .7s ease,transform 1s cubic-bezier(.2,.75,.2,1),padding .7s ease;}
+.envelope-scene.open .final-letter{position:relative;max-height:900px;overflow:visible;opacity:1;transform:translateY(-50px) scale(1);padding:clamp(30px,5vw,58px) clamp(23px,5vw,58px);transition-delay:1.05s;z-index:8}
+.final-letter:before{content:'';position:absolute;inset:12px;border:1px solid #9d805d66;pointer-events:none}
+.final-letter .top-label{color:#87684b;font:10px 'DM Sans',sans-serif;text-transform:uppercase;letter-spacing:4px;margin-bottom:22px}
+.final-letter h2{font-family:'Great Vibes',cursive;font-size:clamp(55px,8vw,82px);font-weight:400;color:#75463f;margin-bottom:22px}
+.final-letter p{font-family:'Playfair Display',serif;font-size:clamp(14px,1.6vw,16px);line-height:1.9;color:#4c392d;margin:0 auto 15px;max-width:570px}
+.final-letter .signature{font-family:'Great Vibes',cursive;font-size:clamp(36px,5vw,46px);color:#98505a;margin-top:26px}
+@media(max-width:600px){.page5{padding:45px 4%;}.envelope-scene{min-height:650px}.envelope-trigger{height:230px}.envelope-scene.open .envelope-letter-peek{transform:translateY(-215px)}.envelope-scene.open .final-letter{transform:translateY(-25px) scale(1)}.final-letter p{line-height:1.7}.wax-seal{width:68px;height:68px;font-size:16px}}
+/* Ending video section: same black-pink palette, no credits added */
+.ending-template{background:radial-gradient(ellipse at 50% 45%,#351b2c,#0b070d 72%);color:#f4c9dc}
+.ending-video-container{border-color:#8c4567;box-shadow:0 20px 60px #000a,0 0 30px #d94f9122}
+.ending-month{color:#f08ab5}
+.ending-video-placeholder{background:#0c080e;color:#d98eb2;border-color:#66334d}
+
+/* USER REQUEST: Page 5 Polaroid stays white; pink accents blend into black */
+.page4 .video-card{background:#fff!important;border:1px solid #f4e8ee!important;box-shadow:0 24px 65px #000b,0 0 0 2px #24131e!important;color:#21151c!important}
+.page4 .video-card:before{background:linear-gradient(135deg,#4a2637aa,#d36b99aa)!important;box-shadow:0 2px 5px #0007!important}
+.page4 .video-card video{background:#080609!important;border-color:#21131d!important;box-shadow:inset 0 0 0 1px #080609!important}
+.page4 .video-card p:first-of-type{color:#b55c82!important;text-shadow:0 0 10px #0b070d55!important}
+.page4 .video-card .photo-note{color:#4a2938!important}
+.page4 .video-card:after{color:#b55c82!important}
+.page4 .video-card:hover{box-shadow:0 30px 75px #000c,0 0 0 2px #39202d!important}
+
+/* PAGE 4 ONLY — PINK & WHITE CAMERA */
+.camera-memory{background:radial-gradient(ellipse at 50% 45%,#f8dce8 0%,#f1b9d0 35%,#b85a86 68%,#170b12 100%);}
+.camera-memory-title{color:#fff;text-shadow:0 3px 22px #b84978aa,0 1px 4px #fff;}
+.camera-stage{filter:drop-shadow(0 22px 32px #4d153044);}
+.camera-body{background:linear-gradient(145deg,#fff 0%,#fff5f9 24%,#f4cbdc 55%,#fff 100%);border:3px solid #fff;box-shadow:inset 0 3px 9px #fff,inset 0 -8px 16px #d78eaf44,0 28px 60px #170b1280;}
+.camera-body:before{background:linear-gradient(#fff,#f2c7da);border-color:#e7a8c5;}
+.camera-lcd{border:10px solid #fff7fb;background:#150b11;box-shadow:inset 0 0 0 2px #e8a8c5,inset 0 0 24px #000,0 2px 8px #b45d85aa;}
+.camera-controls{background:linear-gradient(135deg,#fff9fcdd,#f0bcd3dd);border:1px solid #fff;border-radius:15px;color:#8b3d62;box-shadow:inset 0 1px 5px #fff8;}
+.camera-button{background:radial-gradient(circle at 32% 25%,#fff,#f2c4d9 70%);border:2px solid #e5a6c2;box-shadow:inset 0 2px 3px #fff,0 3px 5px #9b4a7044;}
+.camera-button.red{background:radial-gradient(circle at 32% 25%,#ffeaf3,#d85b91 70%);border-color:#bf4e80;}
+.camera-dial{border:5px solid #e8a8c5;background:radial-gradient(circle,#fff 0 29%,#f4c6dc 31% 56%,#fff 58%);color:#873c60;box-shadow:inset 0 2px 5px #fff,0 4px 8px #9b4a7044;}
+.camera-brand{color:#b14e7d;text-shadow:0 1px 0 #fff;}
+.camera-memory-caption{color:#fff;text-shadow:0 2px 10px #9b3e6b;letter-spacing:3px;}
+
+/* PAGE 4 ONLY — REAL SHUTTER CLICK, FLASH & SOUND */
+.camera-memory .camera-flash{animation:none!important;opacity:0!important;}
+.camera-memory .camera-button.red{cursor:pointer;transition:transform .08s ease,filter .08s ease;}
+.camera-memory .camera-button.red:active,
+.camera-memory .camera-button.red.shutter-pressed{transform:scale(.88);filter:brightness(.82);}
+.camera-screen-flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:99999;transition:opacity .16s ease;}
+.camera-screen-flash.flash-on{opacity:.96;transition:opacity .035s ease;}
+.camera-screen-flash.flash-fade{opacity:0;transition:opacity .22s ease;}
+
+.ending-video-placeholder {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    border-radius: 12px;
+    background: #10070b;
+}
+
+.ending-video-placeholder video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-height: 500px;
+    object-fit: contain;
+}
+
+
+/* REAL VIDEO ELEMENTS — shared sizing and reliable rendering */
+.recording-video-container{position:relative;}
+.recording-video-container>.recording-video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;background:#08060a;z-index:0;}
+.recording-top-hud,.recording-bottom-hud,.recording-corner,.recording-crosshair{z-index:2;pointer-events:none;}
+.recording-video-container .recording-crosshair{position:absolute;left:50%;top:50%;width:34px;height:34px;transform:translate(-50%,-50%);border:1px solid #ffffff99;border-radius:50%;}
+.video-card video{width:100%;display:block;min-height:400px;max-height:760px;object-fit:contain;background:#080609;}
+.ending-video-container{position:relative;}
+.ending-video-container>.ending-video{width:100%;height:100%;min-height:0;display:block;object-fit:contain;background:#08060a;}
+@media(max-width:700px){.video-card video{min-height:250px;max-height:none;}.recording-video-container>.recording-video{object-fit:cover;}}
+
+
+/* Tiny sound toggle shared by every video */
+.video-sound-toggle{
+  position:absolute;
+  top:10px;
+  right:10px;
+  z-index:30;
+  width:30px;
+  height:30px;
+  padding:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid #ffffff88;
+  border-radius:50%;
+  background:#170b12b8;
+  color:#fff;
+  font:14px Arial,sans-serif;
+  line-height:1;
+  cursor:pointer;
+  backdrop-filter:blur(7px);
+  box-shadow:0 2px 9px #0005;
+}
+.video-sound-toggle:hover{background:#7d3157e8;transform:scale(1.06)}
+.video-sound-toggle:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+
+
+/* FINAL ENVELOPE FIX: centre the paper over the envelope and scroll inside it */
+.page5{
+  min-height:100vh;
+  height:auto;
+  overflow:visible;
+  padding:55px 16px;
+  box-sizing:border-box;
+}
+.envelope-scene{
+  width:min(900px,100%);
+  min-height:690px;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.envelope-scene.open .final-letter{
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:min(690px,92vw);
+  height:auto;
+  max-height:min(76vh,760px);
+  overflow-y:auto;
+  overflow-x:hidden;
+  opacity:1;
+  box-sizing:border-box;
+  padding:clamp(28px,4vw,48px) clamp(22px,5vw,50px);
+  transform:translate(-50%,-50%) translateY(-38px) scale(1);
+  z-index:8;
+  transition:max-height 1s ease,opacity .7s ease,transform 1s cubic-bezier(.2,.75,.2,1),padding .7s ease;
+  transition-delay:1.05s;
+  scrollbar-width:thin;
+  scrollbar-color:#b89b70 transparent;
+  overscroll-behavior:contain;
+}
+.envelope-scene.open .final-letter h2{
+  font-size:clamp(43px,6vw,68px);
+  line-height:1.15;
+  margin:0 auto 22px;
+}
+.envelope-scene.open .final-letter p{
+  font-size:clamp(14px,1.5vw,16px);
+  line-height:1.8;
+  margin:0 auto 16px;
+}
+.envelope-scene.open .final-letter .signature{
+  margin-top:24px;
+  padding-bottom:10px;
+}
+@media(max-width:600px){
+  .page5{padding:35px 10px;}
+  .envelope-scene{min-height:620px;}
+  .envelope-scene.open .final-letter{
+    width:94vw;
+    max-height:74vh;
+    padding:28px 22px;
+    transform:translate(-50%,-50%) translateY(-18px) scale(1);
+  }
+  .envelope-scene.open .final-letter h2{font-size:42px;}
+}
+
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+</head>
+<body>
+<!-- PAGE 1: CINEMATIC VIDEO TEMPLATE — CAMERA RECORDING STYLE -->
+<section class="recording-template">
+  <div class="recording-glow recording-glow-left"></div>
+  <div class="recording-glow recording-glow-right"></div>
+  <div class="recording-frame">
+    <div class="recording-video-container">
+      <div class="recording-top-hud">
+        <span class="rec-indicator"><i></i> REC</span>
+        <span class="recording-mode">4K · 30 FPS</span>
+        <span class="recording-battery">▰▰▰▱</span>
+      </div>
+      <video class="recording-video" autoplay muted loop playsinline preload="metadata" poster="assets/recording-poster.jpg">
+        <source src="./assets/intro-video.mp4" type="video/mp4">
+        Your browser does not support HTML video.
+      </video>
+      <button class="video-sound-toggle" type="button" aria-label="Turn video sound on" aria-pressed="false">🔇</button>
+      <div class="recording-crosshair" aria-hidden="true"></div>
+      <div class="recording-bottom-hud">
+        <span class="recording-timecode">00:00:00:00</span>
+        <span class="recording-focus">AF · 1.0x</span>
+        <span class="recording-audio">MIC ▰▰▰▱</span>
+      </div>
+      <div class="recording-corner corner-tl"></div><div class="recording-corner corner-tr"></div>
+      <div class="recording-corner corner-bl"></div><div class="recording-corner corner-br"></div>
+    </div>
+    </div>
+  <div class="recording-caption">THE BEAUTIFUL THINGS WE KEEP FOREVER ♡</div>
+</section>
+
+<!-- PAGE 2: BIRTHDAY COLLAGE TEMPLATE -->
+<section class="page2">
+  <div class="page2-top"><span>MY BEST FRIEND</span><span>GRATEFUL ALWAYS</span></div>
+  <div class="page2-heading"><div class="happy">Happy</div><div class="birthday">Birthday</div></div>
+  <div class="birthday-collage">
+    <div class="birthday-center-title">HAPPY<br><span>BIRTHDAY</span></div>
+    <div class="birthday-photo"><img src="assets/birthday1.jpg" alt="Birthday photo 1"></div>
+    <div class="birthday-photo"><img src="assets/birthday2.jpg" alt="Birthday photo 2"></div>
+    <div class="birthday-photo"><img src="assets/birthday3.jpg" alt="Birthday photo 3"></div>
+    <div class="birthday-photo"><img src="assets/birthday4.jpg" alt="Birthday photo 4"></div>
+    <div class="birthday-photo"><img src="assets/birthday5.jpg" alt="Birthday photo 5"></div>
+    <div class="birthday-photo"><img src="assets/birthday6.jpg" alt="Birthday photo 6"></div>
+  </div>
+  <div class="page2-cutout"><img src="assets/birthday-cutout.png" alt="Birthday cutout"></div>
+  <div class="page2-caption"><span>YOU ARE MY CHOSEN FAMILY</span><span>THROUGH EVERYTHING</span></div>
+</section>
+
+<!-- PAGE 3: ORIGINAL MEMORY COLLAGE — UNCHANGED -->
+<section class="page3">
+  <h1 class="memory-title">Our Memories</h1>
+  <div class="memory-collage">
+    <div class="memory-photo memory1"><img src="assets/photo1.jpg" alt="Memory 1"></div>
+    <div class="memory-photo memory2"><img src="assets/photo2.jpg" alt="Memory 2"></div>
+    <div class="memory-photo memory3"><img src="assets/photo3.jpg" alt="Memory 3"></div>
+    <div class="memory-photo memory4"><img src="assets/photo4.jpg" alt="Memory 4"></div>
+    <div class="memory-photo memory5"><img src="assets/photo5.jpg" alt="Memory 5"></div>
+    <div class="memory-photo memory6"><img src="assets/photo6.jpg" alt="Memory 6"></div>
+    <div class="memory-photo memory7"><img src="assets/photo7.jpg" alt="Memory 7"></div>
+    <div class="memory-photo memory8"><img src="assets/photo8.jpg" alt="Memory 8"></div>
+  </div>
+  <div class="memory-message"><h2>And all of this...</h2><p>A collection of moments, little memories, random pictures, laughter, and everything that made these moments special. Some things are impossible to explain, but they will always be remembered.</p></div>
+</section>
+
+<!-- PAGE 4: CAMERA MEMORY PAGE -->
+<section class="camera-memory">
+  <div class="camera-memory-title">Our Little Memories</div><div class="camera-screen-flash" id="cameraScreenFlash" aria-hidden="true"></div>
+  <div class="camera-stage">
+    <div class="camera-body">
+      <div class="camera-lcd" id="cameraLCD">
+        <img class="active" src="assets/camera-memory1.jpg" alt="Camera memory 1">
+        <img src="assets/camera-memory2.jpg" alt="Camera memory 2">
+        <img src="assets/camera-memory3.jpg" alt="Camera memory 3">
+        <img src="assets/camera-memory4.jpg" alt="Camera memory 4">
+        <img src="assets/camera-memory5.jpg" alt="Camera memory 5">
+        <img src="assets/camera-memory6.jpg" alt="Camera memory 6">
+        <div class="lcd-overlay"></div>
+        <div class="lcd-icon">◉ MEMORY MODE</div><div class="lcd-counter" id="cameraCounter">01 / 06</div>
+        <div class="camera-flash"></div>
+      </div>
+      <div class="camera-controls">
+        <div class="camera-button"></div>
+        <div class="camera-button red" id="cameraShutter" role="button" tabindex="0" aria-label="Take a photo"></div>
+        <button class="camera-dial" type="button" onclick="nextCameraMemory()" aria-label="Show next memory">FUNC<br>SET</button>
+        <div class="camera-button"></div>
+        <div class="camera-button"></div>
+        <div class="camera-brand">DIGITAL</div>
+      </div>
+    </div>
+  </div>
+  <div class="camera-memory-caption">Little things. Big memories.</div>
+</section>
+
+<!-- PAGE 5: VIDEOS — ADD YOUR OWN VIDEO SOURCES -->
+<section class="page4">
+  <div class="video-heading"><div class="happy">Happy</div><div class="birthday">Birthday</div><p>A few moments I never want to forget</p></div>
+  <div class="video-grid">
+    <div class="video-card">
+      <video class="memory-video" controls muted playsinline preload="metadata" poster="assets/memory-video-poster.jpg">
+        <source src="./assets/memory-video.mp4" type="video/mp4">
+        Your browser does not support HTML video.
+      </video>
+      <button class="video-sound-toggle" type="button" aria-label="Turn video sound on" aria-pressed="false">🔇</button>
+      <p>Bir Anı — A Memory ♡</p>
+      <p class="photo-note">one photograph · many moments</p>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 6: OPEN THE ENVELOPE TO REVEAL THE LETTER -->
+<section class="page5" id="finalLetterPage">
+  <div class="envelope-scene" id="envelopeScene">
+    <p class="envelope-instruction">A little letter, sealed just for you · click to open</p>
+    <button class="envelope-trigger" id="envelopeTrigger" type="button" aria-label="Open the sealed letter" aria-expanded="false">
+      <span class="envelope-back"></span>
+      <span class="envelope-letter-peek"></span>
+      <span class="envelope-pocket"></span>
+      <span class="envelope-flap"></span>
+      <span class="wax-seal">MANI</span>
+    </button>
+    <article class="final-letter" id="finalLetter" aria-hidden="true">
+      <div class="top-label">One last thing</div><h2>To my one nd only param sakhii,</h2>
+      <p>Happiee bdayy to my one nd only param sakhii. I wish you a lot of khusiyaaa. I luvv uhh meri jwaaann.</p>
+      <p>On this special day, I just want to remind you how incredibly grateful I am to have you in my life. You're more than just a best friend — you're a part of my soul, my therapist, my partner in crime, my biggest support system. Through the laughter and tears, you've stood by me with a heart full of love and arms always ready to catch me when I fall.</p>
+      <p>You bring light wherever you go. Your smile, your kindness, your strength — they inspire me every single day. You know how to make even the ordinary moments feel magical. From late-night walks to crazy adventures, from deep secrets to the daddy wale jokes, every memory we've created together is something I'll cherish forever.</p>
+      <p>I'm forever grateful that, in a world full of snakes, I got you. I know from the depth of my heart that you will never ever leave me.</p>
+      <p>“Whooo m i without u”</p>
+      <p>I can't imagine life without you. It may sound cheesy, but idk how I developed this habit: as soon as I'm free, I find myself opening your chats and looking at us.</p>
+      <p>I hope we continue to be best friends even as we grow distant. No matter where life takes us, you'll always have a special place in my heart.</p>
+      <div class="signature">I luvv uhh meri jwaaann ♡</div>
+    </article>
+  </div>
+</section>
+
+<script>
+let musicPlaying=false;
+function toggleMusic(){const music=document.getElementById('music');const button=document.getElementById('musicButton');if(!musicPlaying){music.play().catch(()=>{});musicPlaying=true;button.innerHTML='♫ Music Playing';}else{music.pause();musicPlaying=false;button.innerHTML='♫ Music';}}
+/* Camera LCD memories: show the next photo ONLY when the center FUNC/SET button is clicked */
+const cameraPhotos=document.querySelectorAll('#cameraLCD img');
+let cameraIndex=0;
+function nextCameraMemory(){playCameraShutterSound();cameraPhotos[cameraIndex].classList.remove('active');cameraIndex=(cameraIndex+1)%cameraPhotos.length;cameraPhotos[cameraIndex].classList.add('active');const counter=document.getElementById('cameraCounter');if(counter)counter.textContent=String(cameraIndex+1).padStart(2,'0')+' / '+String(cameraPhotos.length).padStart(2,'0');}
+
+/* PAGE 4 ONLY — shutter click triggers synchronized flash and synthesized camera sound */
+const cameraShutter=document.getElementById('cameraShutter');
+const cameraScreenFlash=document.getElementById('cameraScreenFlash');
+let shutterAudioContext=null;
+async function playCameraShutterSound(){
+  try{
+    const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+    if(!AudioContextClass)return;
+    if(!shutterAudioContext)shutterAudioContext=new AudioContextClass();
+    const ctx=shutterAudioContext;
+    if(ctx.state==='suspended') await ctx.resume();
+    const now=ctx.currentTime;
+
+    // Audible camera shutter: mechanical clack + short spring/release click.
+    const master=ctx.createGain();
+    master.gain.setValueAtTime(0.85,now);
+    master.connect(ctx.destination);
+
+    const length=Math.floor(ctx.sampleRate*0.085);
+    const buffer=ctx.createBuffer(1,length,ctx.sampleRate);
+    const samples=buffer.getChannelData(0);
+    for(let i=0;i<length;i++){
+      const envelope=Math.pow(1-i/length,2.2);
+      samples[i]=(Math.random()*2-1)*envelope;
+    }
+    const noise=ctx.createBufferSource();
+    noise.buffer=buffer;
+    const filter=ctx.createBiquadFilter();
+    filter.type='bandpass'; filter.frequency.value=1900; filter.Q.value=0.8;
+    const noiseGain=ctx.createGain();
+    noiseGain.gain.setValueAtTime(0.0001,now);
+    noiseGain.gain.exponentialRampToValueAtTime(0.9,now+0.004);
+    noiseGain.gain.exponentialRampToValueAtTime(0.0001,now+0.085);
+    noise.connect(filter); filter.connect(noiseGain); noiseGain.connect(master);
+    noise.start(now); noise.stop(now+0.09);
+
+    [[115,0,0.11],[1450,0.012,0.045],[780,0.052,0.035]].forEach(([frequency,delay,duration])=>{
+      const osc=ctx.createOscillator();
+      const gain=ctx.createGain();
+      osc.type=frequency<200?'triangle':'square';
+      osc.frequency.setValueAtTime(frequency,now+delay);
+      gain.gain.setValueAtTime(0.0001,now+delay);
+      gain.gain.exponentialRampToValueAtTime(frequency<200?0.55:0.22,now+delay+0.003);
+      gain.gain.exponentialRampToValueAtTime(0.0001,now+delay+duration);
+      osc.connect(gain); gain.connect(master);
+      osc.start(now+delay); osc.stop(now+delay+duration+0.005);
+    });
+    master.gain.setValueAtTime(0.85,now+0.01);
+    master.gain.setTargetAtTime(0.0001,now+0.13,0.035);
+  }catch(error){console.warn('Camera shutter sound could not play:',error);}
+}
+function triggerCameraShutter(){
+  if(!cameraShutter||!cameraScreenFlash)return;
+  playCameraShutterSound();
+  cameraShutter.classList.add('shutter-pressed');
+  cameraScreenFlash.classList.remove('flash-fade');
+  cameraScreenFlash.classList.add('flash-on');
+  window.setTimeout(()=>cameraScreenFlash.classList.remove('flash-on'),70);
+  window.setTimeout(()=>cameraScreenFlash.classList.add('flash-fade'),80);
+  window.setTimeout(()=>cameraScreenFlash.classList.remove('flash-fade'),330);
+  window.setTimeout(()=>cameraShutter.classList.remove('shutter-pressed'),120);
+}
+if(cameraShutter){
+  cameraShutter.addEventListener('click',triggerCameraShutter);
+  cameraShutter.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();triggerCameraShutter();}});
+}
+
+/* Scroll reveal */
+const revealElements=document.querySelectorAll('.page1-title,.main-photo,.cutout-layer,.page1-caption,.birthday-photo,.page2-cutout,.page2-caption,.memory-title,.memory-photo,.memory-message,.camera-memory-title,.camera-stage,.camera-memory-caption,.video-heading,.video-card');
+const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting)entry.target.classList.add('visible');});},{threshold:.15});
+revealElements.forEach(element=>{element.classList.add('reveal');observer.observe(element);});
+/* Envelope interaction: open flap first, then lift out the aged-paper letter. */
+const envelopeScene=document.getElementById('envelopeScene');
+const envelopeTrigger=document.getElementById('envelopeTrigger');
+const finalLetter=document.getElementById('finalLetter');
+if(envelopeTrigger){
+  envelopeTrigger.addEventListener('click',()=>{
+    const isOpen=envelopeScene.classList.toggle('open');
+    envelopeTrigger.setAttribute('aria-expanded',String(isOpen));
+    envelopeTrigger.setAttribute('aria-label',isOpen?'Close the letter':'Open the sealed letter');
+    finalLetter.setAttribute('aria-hidden',String(!isOpen));
+
+    if(isOpen){
+      // Start at the top of the letter every time it is opened.
+      finalLetter.scrollTop=0;
+      requestAnimationFrame(()=>{ finalLetter.scrollTop=0; });
+      setTimeout(()=>{ finalLetter.scrollTop=0; },1100);
+    }
+  });
+}
+/* Floating heart on click */
+document.addEventListener('click',event=>{const heart=document.createElement('div');heart.innerHTML='♡';heart.style.position='fixed';heart.style.left=event.clientX+'px';heart.style.top=event.clientY+'px';heart.style.color='#e78ba9';heart.style.fontSize='25px';heart.style.pointerEvents='none';heart.style.zIndex='9999';document.body.appendChild(heart);heart.animate([{transform:'translateY(0) scale(1)',opacity:1},{transform:'translateY(-100px) scale(1.5)',opacity:0}],{duration:1000,easing:'ease-out'});setTimeout(()=>heart.remove(),1000);});
+
+/* Initialize video playback and sound buttons after every video exists in the page. */
+document.addEventListener('DOMContentLoaded',()=>{
+  const endingVideo=document.querySelector('.ending-video');
+  if(endingVideo){
+    endingVideo.removeAttribute('controls');
+    endingVideo.controls=false;
+    endingVideo.loop=true;
+    endingVideo.autoplay=true;
+    endingVideo.playsInline=true;
+    endingVideo.muted=true;
+    endingVideo.play().catch(()=>{});
+  }
+
+  document.querySelectorAll('.video-sound-toggle').forEach(button=>{
+    const container=button.parentElement;
+    const video=container ? container.querySelector('video') : null;
+    if(!video) return;
+
+    video.muted=true;
+    video.volume=1;
+    button.textContent='🔇';
+    button.setAttribute('aria-label','Turn video sound on');
+    button.setAttribute('aria-pressed','false');
+
+    button.addEventListener('click',()=>{
+      video.muted=!video.muted;
+      button.textContent=video.muted?'🔇':'🔊';
+      button.setAttribute('aria-label',video.muted?'Turn video sound on':'Mute video sound');
+      button.setAttribute('aria-pressed',String(!video.muted));
+      if(!video.muted && video.paused){
+        video.play().catch(()=>{});
+      }
+    });
+  });
+});
+
+</script>
+
+<!-- ADDED: CINEMATIC VIDEO + CREDITS ENDING TEMPLATE -->
+<section class="ending-template">
+  <div class="ending-layout">
+    <div class="ending-video-container">
+      <div class="ending-month">JANUARY</div>
+      <video class="ending-video" autoplay muted loop playsinline preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback" poster="assets/ending-video-poster.jpg">
+        <source src="./assets/ending-video.mp4" type="video/mp4">
+        Your browser does not support HTML video.
+      </video>
+      <button class="video-sound-toggle" type="button" aria-label="Turn video sound on" aria-pressed="false">🔇</button>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
